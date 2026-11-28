@@ -6,23 +6,23 @@
 // ============================================================
 
 :root {
-	--ion-color-primary: #22577a;
+	--ion-color-primary: #22577a; // Hem triat aquest blau fosc perquè és un color que transmet confiança i professionalitat
 	--ion-color-primary-rgb: 34,87,122;
-	--ion-color-primary-contrast: #ffffff;
+	--ion-color-primary-contrast: #ffffff; // Ràtio de contrast amb WebAIM: 7.74:1
 	--ion-color-primary-contrast-rgb: 255,255,255;
 	--ion-color-primary-shade: #1e4d6b;
 	--ion-color-primary-tint: #386887;
 
 	--ion-color-secondary: #38a3a5;
 	--ion-color-secondary-rgb: 56,163,165;
-	--ion-color-secondary-contrast: #000000;
+	--ion-color-secondary-contrast: #000000;  // Ràtio de contrast amb WebAIM:6.95:1
 	--ion-color-secondary-contrast-rgb: 0,0,0;
 	--ion-color-secondary-shade: #318f91;
 	--ion-color-secondary-tint: #4cacae;
 
 	--ion-color-tertiary: #57cc99;
 	--ion-color-tertiary-rgb: 87,204,153;
-	--ion-color-tertiary-contrast: #000000;
+	--ion-color-tertiary-contrast: #000000; // Ràtio de contrast amb WebAIM:10.5:1
 	--ion-color-tertiary-contrast-rgb: 0,0,0;
 	--ion-color-tertiary-shade: #4db487;
 	--ion-color-tertiary-tint: #68d1a3;
@@ -69,4 +69,36 @@
 	--ion-color-dark-shade: #292929;
 	--ion-color-dark-tint: #444444;
 
+	//Pas 4 · Fons i text. 
+	--ion-background-color: #ffffff;
+	--ion-text-color: #1e293b; // Ràtio de contrast amb WebAIM: 14.62:1
+	--fn-text-secondary: #475569; // Ràtio de contrast amb WebAIM: 7.57:1
+
+	// Pas 5 · Tipografia
+	--ion-font-family: 'Nunito Sans', sans-serif;
+	--fn-text-sm: 14px;
+	--fn-text-base: 16px;
+	--fn-text-lg: 20px;
+	--fn-text-section: 25px;
+	--fn-text-screen: 31px;
+	--fn-line-height: 1.5;
+
+	// Pas 6 · Espaiat
+	--fn-space-1: 4px;
+	--fn-space-2: 8px;
+	--fn-space-3: 12px;
+	--fn-space-4: 16px;
+	--fn-space-5: 24px;
+	--fn-space-6: 32px;
+	
+	--fn-touch-target-min: 44px;
+}
+// Pas 7 · Mode fosc
+@media (prefers-color-scheme: dark) {
+  	:root {
+    	--ion-background-color: #121212; // Fons fosc
+   		--ion-text-color: #f1f5f9;         // Text principal clar (Alt contrast)
+    	--fn-text-secondary: #94a3b8;      // Text secundari clar
+   		--ion-color-primary: #38bdf8;      // Blau adaptat per a mode fosc
+  	}
 }
