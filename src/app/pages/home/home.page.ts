@@ -1,8 +1,10 @@
 import { Component, inject } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonText, IonList, IonItem, IonLabel, IonImg, IonSearchbar } from '@ionic/angular';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonText, IonList, IonItem, IonLabel, IonImg, IonSearchbar, IonIcon, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonChip, IonToggle } from '@ionic/angular';
 import { MenuService } from '../../services/menu.service';
 import { Restaurant } from '../../models/restaurant.model';
 import { FormsModule } from '@angular/forms';
+import { addIcons } from 'ionicons';
+import { bicycleOutline, locationOutline, starOutline, timeOutline } from 'ionicons/icons';
 
 // KATA · Dimecres 25/11 (consulta la fitxa de la sessió)
 //
@@ -18,11 +20,15 @@ import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-home',
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonText, IonList, IonItem, IonLabel, IonImg, IonSearchbar,FormsModule],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonText, IonList, IonItem, IonLabel, IonImg, IonSearchbar, FormsModule, IonIcon, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonChip, IonToggle],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
 })
 export class HomePage {
+
+  constructor() {
+    addIcons({locationOutline,bicycleOutline,starOutline,timeOutline})
+  }
 
   restaurants:Restaurant[]=[]
   searchText: string = '';

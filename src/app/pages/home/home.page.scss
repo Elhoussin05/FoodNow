@@ -1,5 +1,10 @@
-ion-img {
+/*ion-img {
   width: 100px;
   height: 100px;
   object-fit: cover;
+}*/
+
+ion-toolbar {
+  --background: var(--ion-color-primary);
+  --color: var(--ion-color-primary-contrast);
 }
