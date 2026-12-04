@@ -1,10 +1,11 @@
 import { Component, inject } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonText, IonList, IonItem, IonLabel, IonImg, IonSearchbar, IonIcon, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonChip, IonToggle } from '@ionic/angular';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonText, IonList, IonSearchbar, IonIcon, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonChip, IonToggle, IonGrid, IonRow, IonCol } from '@ionic/angular';
 import { MenuService } from '../../services/menu.service';
 import { Restaurant } from '../../models/restaurant.model';
 import { FormsModule } from '@angular/forms';
 import { addIcons } from 'ionicons';
 import { bicycleOutline, locationOutline, starOutline, timeOutline } from 'ionicons/icons';
+import { Router } from '@angular/router';
 
 // KATA · Dimecres 25/11 (consulta la fitxa de la sessió)
 //
@@ -20,13 +21,13 @@ import { bicycleOutline, locationOutline, starOutline, timeOutline } from 'ionic
 
 @Component({
   selector: 'app-home',
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonText, IonList, IonItem, IonLabel, IonImg, IonSearchbar, FormsModule, IonIcon, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonChip, IonToggle],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonText, IonList, IonSearchbar, FormsModule, IonIcon, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonChip, IonToggle, IonGrid, IonRow, IonCol],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
 })
 export class HomePage {
 
-  constructor() {
+  constructor(private router: Router) {
     addIcons({locationOutline,bicycleOutline,starOutline,timeOutline})
   }
 
@@ -50,6 +51,11 @@ export class HomePage {
   );
 }
 
+
+viewRestaurantDetail(id: number): void {
+    // Navegació dinàmica passant l'ID a la ruta i el títol per queryParams
+    this.router.navigate(['/restaurant', id]);
+  }
 
 
 }

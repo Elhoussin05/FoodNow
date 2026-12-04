@@ -1,0 +1,44 @@
+<ion-header>
+    <ion-toolbar>
+        <ion-buttons slot="start">
+            <ion-back-button defaultHref="/home.page"></ion-back-button>
+        </ion-buttons>
+        <ion-title>Inici {{restaurant.name}}</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+    <ion-img src={{restaurant.image}} />
+    <h2>{{restaurant.name}}</h2>
+    <div>
+        {{restaurant.cuisine}} -
+        <ion-icon name="star-outline"></ion-icon> {{restaurant.rating}} -
+        <ion-icon name="time-outline"></ion-icon> {{restaurant.deliveryTime}} min
+    </div>
+
+    @for(dish of dishes; track dish.id){
+    @if(dish.category==="starters"){
+    <h3>Entrants</h3>
+    <ion-list>
+        <ion-item>
+            <h5>{{dish.name}}</h5>
+            <p>{{dish.description}}</p>
+            <p><strong>{{dish.price}} €</strong>
+                @if(dish.isVegetarian){
+                    <span>Vegetaria</span>
+                }
+            </p>
+        </ion-item>
+    </ion-list>
+
+    }@else if (dish.category==="mains") {
+    <h3>Principal</h3>
+    }@else if (dish.category==="desserts") {
+    <h3>Postres</h3>
+    }@else{
+    <h3>Begudes</h3>
+    }
+    }
+
+
+</ion-content>
