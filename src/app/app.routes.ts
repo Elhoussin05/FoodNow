@@ -9,9 +9,17 @@ export const routes: Routes = [
       { path: 'search', loadComponent: () => import('./pages/search/search.page').then((m) => m.SearchPage) },
       { path: 'cart', loadComponent: () => import('./pages/cart/cart.page').then((m) => m.CartPage) },
       { path: 'profile', loadComponent: () => import('./pages/profile/profile.page').then((m) => m.ProfilePage) },
-      { path: 'restaurant/:id', loadComponent: () => import('./pages/restaurant/restaurant').then((m) => m.RestaurantPage) },
       { path: '', redirectTo: 'home', pathMatch: 'full' },
     ],
+  },
+  { path: 'restaurant/:id', 
+    loadComponent: () => import('./pages/restaurant/restaurant').then((m) => m.RestaurantPage) 
+  },
+  { path: 'dish/:id', 
+    loadComponent: () => import('./pages/dish/dish').then((m) => m.DishPage) 
+  },
+   { path: 'guia-estil', 
+    loadComponent: () => import('./pages/guia-estil/guia-estil').then((m) => m.GuiaEstil) 
   },
   { path: '**', redirectTo: '' },
 ];

@@ -18,3 +18,14 @@
 
 /* Els design tokens de FoodNow són a src/theme/variables.scss.
    angular.json els carrega DESPRÉS d'aquest fitxer perquè sobreescriguen els d'Ionic. */
+
+ion-header ion-toolbar {
+  --background: var(--ion-color-primary);
+  --color: var(--ion-color-primary-contrast);
+}
+
+.ion-padding {
+
+   --background: var(--ion-color-primary-shade);
+
+}

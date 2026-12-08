@@ -6,6 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { addIcons } from 'ionicons';
 import { bicycleOutline, locationOutline, starOutline, timeOutline } from 'ionicons/icons';
 import { Router } from '@angular/router';
+import { DecimalPipe } from '@angular/common';
 
 // KATA · Dimecres 25/11 (consulta la fitxa de la sessió)
 //
@@ -21,7 +22,7 @@ import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-home',
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonText, IonList, IonSearchbar, FormsModule, IonIcon, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonChip, IonToggle, IonGrid, IonRow, IonCol],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonText, IonList, IonSearchbar, FormsModule, IonIcon, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonChip, IonToggle, IonGrid, IonRow, IonCol,DecimalPipe],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
 })

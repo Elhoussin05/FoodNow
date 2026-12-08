@@ -1,0 +1,28 @@
+<ion-header>
+    <ion-toolbar>
+        <ion-buttons slot="start">
+            <ion-back-button [defaultHref]="'/restaurant/' + dish.restaurantId" text="CARTA"></ion-back-button>
+        </ion-buttons>
+        <ion-title> {{dish.name}}</ion-title>
+    </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+  
+    <ion-icon name="restaurant-outline"></ion-icon>
+
+
+    <p>{{restaurant.name}}</p>
+    <h1>{{dish.name}}</h1>
+    <h3>{{dish.price  | number:'1.2-2'}} €</h3>
+    @if ( dish.isVegetarian){
+        <span>Vegetarià</span>
+    }
+    <p>{{dish.description}}</p>
+</ion-content>
+<ion-footer>
+    <ion-toolbar>
+        <ion-button expand="block">
+            AFegir al carretó - {{dish.price | number:'1.2-2'}} €
+        </ion-button>
+    </ion-toolbar>
+</ion-footer>

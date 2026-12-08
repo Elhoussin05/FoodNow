@@ -1,0 +1,67 @@
+.token-card {
+  margin: 0 0 var(--fn-space-4);
+  border-radius: 16px;
+  box-shadow: none;
+
+  ion-card-header {
+    padding: var(--fn-space-4) var(--fn-space-5) var(--fn-space-1);
+  }
+
+  ion-card-title {
+    font-size: var(--fn-text-lg);
+    font-weight: 700;
+  }
+
+  ion-card-subtitle {
+    margin-top: var(--fn-space-1);
+    text-transform: none;
+    opacity: 0.95;
+
+    code {
+      font-size: var(--fn-text-sm);
+    }
+  }
+
+  ion-card-content {
+    padding: 0 var(--fn-space-5) var(--fn-space-4);
+
+    p {
+      margin: 0;
+      font-size: var(--fn-text-base);
+      line-height: var(--fn-line-height);
+    }
+  }
+}
+
+.token-primary {
+  --background: var(--ion-color-primary);
+  --color: var(--ion-color-primary-contrast);
+
+  ion-card-title,
+  ion-card-subtitle,
+  p {
+    color: var(--ion-color-primary-contrast);
+  }
+}
+
+.token-secondary {
+  --background: var(--ion-color-secondary);
+  --color: var(--ion-color-secondary-contrast);
+
+  ion-card-title,
+  ion-card-subtitle,
+  p {
+    color: var(--ion-color-secondary-contrast);
+  }
+}
+
+.token-tertiary {
+  --background: var(--ion-color-tertiary);
+  --color: var(--ion-color-tertiary-contrast);
+
+  ion-card-title,
+  ion-card-subtitle,
+  p {
+    color: var(--ion-color-tertiary-contrast);
+  }
+}

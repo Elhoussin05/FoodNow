@@ -24,6 +24,7 @@ import { homeOutline, searchOutline, cartOutline, personOutline } from 'ionicons
         <ion-tab-button tab="profile" href="/profile">
           <ion-icon name="person-outline" aria-hidden="true" />
           <ion-label>Perfil</ion-label>
+          
         </ion-tab-button>
       </ion-tab-bar>
     </ion-tabs>

@@ -10,7 +10,7 @@
 	--ion-color-primary-rgb: 34,87,122;
 	--ion-color-primary-contrast: #ffffff; // Ràtio de contrast amb WebAIM: 7.74:1
 	--ion-color-primary-contrast-rgb: 255,255,255;
-	--ion-color-primary-shade: #1e4d6b;
+	--ion-color-primary-shade: #f1f2ff;
 	--ion-color-primary-tint: #386887;
 
 	--ion-color-secondary: #38a3a5;
@@ -95,10 +95,16 @@
 }
 // Pas 7 · Mode fosc
 @media (prefers-color-scheme: dark) {
-  	:root {
-    	--ion-background-color: #121212; // Fons fosc
-   		--ion-text-color: #f1f5f9;         // Text principal clar (Alt contrast)
-    	--fn-text-secondary: #94a3b8;      // Text secundari clar
-   		--ion-color-primary: #38bdf8;      // Blau adaptat per a mode fosc
-  	}
+  :root {
+    --ion-background-color: #121212;
+    --ion-color-primary-shade: #1e1e1e;
+    --ion-text-color: #f1f5f9;
+    --fn-text-secondary: #94a3b8;
+    --ion-color-primary: #38bdf8;
+    --ion-color-primary-contrast: #000000;
+  }
+
+  .ion-padding {
+    --background: var(--ion-background-color);
+  }
 }

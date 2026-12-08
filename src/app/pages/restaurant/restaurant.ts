@@ -1,14 +1,15 @@
 import { Component, inject } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonBackButton, IonButtons, IonImg, IonIcon, IonList, IonItem } from '@ionic/angular';
+import { ActivatedRoute, Router } from '@angular/router';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonBackButton, IonButtons, IonImg, IonIcon, IonList, IonItem, IonLabel, IonButton } from '@ionic/angular';
 import { MenuService } from '../../services/menu.service';
 import { Restaurant } from '../../models/restaurant.model';
 import { addIcons } from 'ionicons';
-import { starOutline, timeOutline } from 'ionicons/icons';
+import { addOutline, starOutline, timeOutline } from 'ionicons/icons';
 import { Dish } from '../../models/dish.model';
+import { DecimalPipe } from '@angular/common';
 
 @Component({
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonBackButton, IonButtons, IonImg, IonIcon, IonList, IonItem],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonBackButton, IonButtons, IonImg, IonIcon, IonList, IonItem,IonLabel,IonButton,DecimalPipe],
   selector: 'app-restaurant',
   styleUrl: './restaurant.scss',
   templateUrl: './restaurant.html',
@@ -21,8 +22,8 @@ export class RestaurantPage {
   restaurant:Restaurant={} as Restaurant
   dishes:Dish[]=[]
 
-  constructor(private route: ActivatedRoute) {
-    addIcons({starOutline,timeOutline})
+  constructor(private route: ActivatedRoute,private router: Router) {
+    addIcons({starOutline,timeOutline,addOutline})
   }
 
   ngOnInit() {
@@ -39,4 +40,8 @@ export class RestaurantPage {
     this.dishes = this.menuService.getDishes(this.selectedId);
   }
   
+  viewDishDetail(id: number): void {
+    // Navegació dinàmica passant l'ID a la ruta i el títol per queryParams
+    this.router.navigate(['/dish', id]);
+  }
 }

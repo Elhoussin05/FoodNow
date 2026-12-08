@@ -1,44 +1,158 @@
 <ion-header>
     <ion-toolbar>
         <ion-buttons slot="start">
-            <ion-back-button defaultHref="/home.page"></ion-back-button>
+            <ion-back-button defaultHref="/home.page" text="INICI"></ion-back-button>
         </ion-buttons>
-        <ion-title>Inici {{restaurant.name}}</ion-title>
+        <ion-title>{{restaurant.name}}</ion-title>
     </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
-    <ion-img src={{restaurant.image}} />
+
+    <ion-img [src]="restaurant.image"></ion-img>
     <h2>{{restaurant.name}}</h2>
     <div>
         {{restaurant.cuisine}} -
-        <ion-icon name="star-outline"></ion-icon> {{restaurant.rating}} -
+        <ion-icon name="star-outline"></ion-icon> 
+        {{restaurant.rating}} -
         <ion-icon name="time-outline"></ion-icon> {{restaurant.deliveryTime}} min
     </div>
 
-    @for(dish of dishes; track dish.id){
-    @if(dish.category==="starters"){
+   
     <h3>Entrants</h3>
     <ion-list>
-        <ion-item>
-            <h5>{{dish.name}}</h5>
-            <p>{{dish.description}}</p>
-            <p><strong>{{dish.price}} €</strong>
-                @if(dish.isVegetarian){
-                    <span>Vegetaria</span>
-                }
-            </p>
-        </ion-item>
+        @for (dish of dishes; track dish.id) {
+            @if (dish.category === "starters") {
+                <ion-item [disabled]="!dish.isAvailable" button (click)="viewDishDetail(dish.id)">
+                    <ion-label>
+                        <h5>{{dish.name}}</h5>
+                        <p>{{dish.description}}</p>
+
+                        @if(dish.isVegetarian) {
+                            <p>
+                                <strong>{{dish.price | number:'1.2-2'}} €</strong>
+                                <span>Vegetarià</span>
+                            </p>
+                        } @else {
+                            <p><strong>{{dish.price | number:'1.2-2'}} €</strong></p>
+                        }
+
+                        @if(!dish.isAvailable) {
+                            <p>No disponible</p>
+                        }
+                    </ion-label>
+
+                    <ion-button
+                        slot="end"
+                        shape="round"
+                        [disabled]="!dish.isAvailable">
+                        <ion-icon name="add-outline"></ion-icon>
+                    </ion-button>
+                </ion-item>
+            }
+        }
     </ion-list>
 
-    }@else if (dish.category==="mains") {
-    <h3>Principal</h3>
-    }@else if (dish.category==="desserts") {
+    <h3>Principals</h3>
+    <ion-list>
+        @for(dish of dishes; track dish.id) {
+            @if(dish.category === "mains") {
+                <ion-item [disabled]="!dish.isAvailable" button (click)="viewDishDetail(dish.id)">
+                    <ion-label>
+                        <h5>{{dish.name}}</h5>
+                        <p>{{dish.description}}</p>
+
+                        @if(dish.isVegetarian) {
+                            <p>
+                                <strong>{{dish.price | number:'1.2-2'}} €</strong>
+                                <span>Vegetarià</span>
+                            </p>
+                        } @else {
+                            <p><strong>{{dish.price | number:'1.2-2'}} €</strong></p>
+                        }
+
+                        @if(!dish.isAvailable) {
+                            <p>No disponible</p>
+                        }
+                    </ion-label>
+
+                    <ion-button
+                        slot="end"
+                        shape="round"
+                        [disabled]="!dish.isAvailable">
+                        <ion-icon name="add-outline"></ion-icon>
+                    </ion-button>
+                </ion-item>
+            }
+        }
+    </ion-list>
+
     <h3>Postres</h3>
-    }@else{
+    <ion-list>
+        @for(dish of dishes; track dish.id) {
+            @if(dish.category === "desserts") {
+                <ion-item [disabled]="!dish.isAvailable"  button (click)="viewDishDetail(dish.id)">
+                    <ion-label>
+                        <h5>{{dish.name}}</h5>
+                        <p>{{dish.description}}</p>
+
+                        @if(dish.isVegetarian) {
+                            <p>
+                                <strong>{{dish.price | number:'1.2-2'}} €</strong>
+                                <span>Vegetarià</span>
+                            </p>
+                        } @else {
+                            <p><strong>{{dish.price | number:'1.2-2'}} €</strong></p>
+                        }
+
+                        @if(!dish.isAvailable) {
+                            <p>No disponible</p>
+                        }
+                    </ion-label>
+
+                    <ion-button
+                        slot="end"
+                        shape="round"
+                        [disabled]="!dish.isAvailable">
+                        <ion-icon name="add-outline"></ion-icon>
+                    </ion-button>
+                </ion-item>
+            }
+        }
+    </ion-list>
     <h3>Begudes</h3>
-    }
-    }
+    <ion-list>
+        @for(dish of dishes; track dish.id) {
+            @if(dish.category === "drinks") {
+                <ion-item [disabled]="!dish.isAvailable" button (click)="viewDishDetail(dish.id)">
+                    <ion-label>
+                        <h5>{{dish.name}}</h5>
+                        <p>{{dish.description}}</p>
+
+                        @if(dish.isVegetarian) {
+                            <p>
+                                <strong>{{dish.price | number:'1.2-2'}} €</strong>
+                                <span>Vegetarià</span>
+                            </p>
+                        } @else {
+                            <p><strong>{{dish.price | number:'1.2-2'}} €</strong></p>
+                        }
+
+                        @if(!dish.isAvailable) {
+                            <p>No disponible</p>
+                        }
+                    </ion-label>
+
+                    <ion-button
+                        slot="end"
+                        shape="round"
+                        [disabled]="!dish.isAvailable">
+                        <ion-icon name="add-outline"></ion-icon>
+                    </ion-button>
+                </ion-item>
+            }
+        }
+    </ion-list>
 
 
 </ion-content>
